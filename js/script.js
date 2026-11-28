@@ -64,6 +64,30 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    // Scroll reveal: sections below the first screen fade and rise once as they
+    // enter. Skipped under reduced motion; without this script nothing is hidden.
+    var revealTargets = document.querySelectorAll(".page-wrapper section > .container");
+    var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (revealTargets.length && "IntersectionObserver" in window && !prefersReducedMotion) {
+        var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-in");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "0px 0px -10% 0px" });
+
+        document.documentElement.classList.add("js");
+        revealTargets.forEach(function (target) {
+            if (target.getBoundingClientRect().top > window.innerHeight) {
+                target.classList.add("reveal");
+                revealObserver.observe(target);
+            }
+        });
+    }
+
     var latestBlogCard = document.getElementById("latestBlogCard");
 
     if (latestBlogCard) {
