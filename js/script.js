@@ -77,85 +77,70 @@ document.addEventListener("DOMContentLoaded", function () {
         var excerptEl = card.querySelector("[data-blog-excerpt]");
         var coverImg = card.querySelector("[data-blog-cover]");
         var linkEl = card.querySelector("[data-blog-link]");
-        var fallbackUrl = "https://blog.kubeskills.com";
-        var query = `
-            query LatestKubeskillsPost {
-              publication(host: "blog.kubeskills.com") {
-                posts(first: 1) {
-                  edges {
-                    node {
-                      title
-                      brief
-                      url
-                      publishedAt
-                      coverImage {
-                        url
-                      }
-                    }
-                  }
-                }
-              }
-            }
-        `;
+        // Same-origin path that Netlify proxies to https://blog.kubeskills.com/rss.xml
+        // (see /_redirects). The feed sends no CORS headers, so it cannot be fetched
+        // directly, and Hashnode's GraphQL API has required a paid plan since May 2026.
+        var feedUrl = "/blog-rss.xml";
 
         if (loadingEl) {
             loadingEl.removeAttribute("hidden");
         }
 
-        fetch("https://gql.hashnode.com", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                query: query
-            })
-        })
+        fetch(feedUrl)
             .then(function (response) {
                 if (!response.ok) {
-                    throw new Error("Network response was not ok");
+                    throw new Error("Feed request failed with status " + response.status);
                 }
 
-                return response.json();
+                return response.text();
             })
-            .then(function (payload) {
-                var edges = payload && payload.data && payload.data.publication && payload.data.publication.posts && payload.data.publication.posts.edges;
+            .then(function (xml) {
+                var feed = new DOMParser().parseFromString(xml, "application/xml");
+                var item = feed.querySelector("channel > item");
 
-                if (!edges || !edges.length) {
-                    throw new Error("No posts found");
+                if (feed.getElementsByTagName("parsererror").length || !item) {
+                    throw new Error("No posts found in feed");
                 }
 
-                var post = edges[0].node;
+                var title = readFeedText(item, "title");
+                var brief = readFeedText(item, "description");
+                var url = readFeedText(item, "link");
+                var publishedAt = new Date(readFeedText(item, "pubDate"));
+                var enclosure = item.getElementsByTagName("enclosure")[0];
+                var coverUrl = enclosure ? enclosure.getAttribute("url") : "";
 
-                if (titleEl && post.title) {
-                    titleEl.textContent = post.title;
+                if (!title || !isHttpsUrl(url)) {
+                    throw new Error("Latest feed item is incomplete");
                 }
 
-                if (excerptEl && post.brief) {
-                    excerptEl.textContent = truncateText(post.brief, 240);
+                if (titleEl) {
+                    titleEl.textContent = title;
+                }
+
+                if (excerptEl && brief) {
+                    excerptEl.textContent = truncateText(brief, 240);
                 }
 
                 if (dateEl) {
-                    if (post.publishedAt) {
-                        var formattedDate = new Date(post.publishedAt).toLocaleDateString(undefined, {
+                    if (isNaN(publishedAt.getTime())) {
+                        dateEl.textContent = "New on the blog";
+                    } else {
+                        dateEl.textContent = "Published " + publishedAt.toLocaleDateString(undefined, {
                             month: "short",
                             day: "numeric",
                             year: "numeric"
                         });
-                        dateEl.textContent = "Published " + formattedDate;
-                    } else {
-                        dateEl.textContent = "New on the blog";
                     }
                 }
 
-                if (coverImg && post.coverImage && post.coverImage.url) {
-                    coverImg.setAttribute("src", post.coverImage.url);
-                    coverImg.setAttribute("alt", "Cover art for " + post.title);
+                if (coverImg && isHttpsUrl(coverUrl)) {
+                    coverImg.setAttribute("src", coverUrl);
+                    coverImg.setAttribute("alt", "Cover art for " + title);
                     coverImg.classList.add("is-visible");
                 }
 
-                if (linkEl && post.url) {
-                    linkEl.setAttribute("href", post.url);
+                if (linkEl) {
+                    linkEl.setAttribute("href", url);
                     linkEl.setAttribute("target", "_blank");
                     linkEl.setAttribute("rel", "noopener");
                 }
@@ -165,17 +150,42 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             })
             .catch(function (error) {
+                // No post to show: drop the loading copy, the empty cover and the
+                // post button, and leave the plain "Visit the blog" link.
+                card.classList.add("is-fallback");
+
+                if (dateEl) {
+                    dateEl.setAttribute("hidden", "");
+                }
+
+                if (titleEl) {
+                    titleEl.textContent = "Read the KubeSkills blog";
+                }
+
+                if (excerptEl) {
+                    excerptEl.textContent = "We could not load the latest post. Visit blog.kubeskills.com to explore every article.";
+                }
+
                 if (loadingEl) {
-                    loadingEl.textContent = "We could not load the latest post. Visit blog.kubeskills.com to explore every article.";
+                    loadingEl.remove();
                 }
 
                 if (linkEl) {
-                    linkEl.setAttribute("href", fallbackUrl);
-                    linkEl.textContent = "Visit the blog";
+                    linkEl.setAttribute("hidden", "");
                 }
 
                 console.error("Latest blog fetch failed:", error);
             });
+    }
+
+    function readFeedText(item, tagName) {
+        var node = item.getElementsByTagName(tagName)[0];
+
+        return node && node.textContent ? node.textContent.trim() : "";
+    }
+
+    function isHttpsUrl(value) {
+        return /^https:\/\//i.test(value || "");
     }
 
     function truncateText(text, maxLength) {

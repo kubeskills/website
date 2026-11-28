@@ -45,7 +45,7 @@ These blocks are copy-pasted into **every** page. A change to one must be repeat
 
 - **Mobile nav:** `.nav-toggle` toggles `.nav-links.is-open` and keeps `aria-expanded` in sync.
 - **Cookie banner:** the visitor's choice is saved to `localStorage["kubeskills-cookie-consent"]` (`accepted` / `declined`). The banner buttons call `kubeskillsConsent.accept()` / `.decline()`. Accepting loads GTM right away, with Consent Mode v2 `default: granted` pushed before `gtm.js`. Declining or ignoring the banner means no request to googletagmanager.com is made.
-- **Latest blog card:** on `#latestBlogCard`, the script POSTs a GraphQL query to `https://gql.hashnode.com` for the newest post on `blog.kubeskills.com`. It fills the `data-blog-*` attribute hooks (`-loading`, `-date`, `-title`, `-excerpt`, `-cover`, `-link`). If the request fails, the card falls back to linking the blog root. Keep those `data-blog-*` attributes when editing the card markup.
+- **Latest blog card:** on `#latestBlogCard`, the script fetches `/blog-rss.xml` and reads the newest `<item>` from the `blog.kubeskills.com` RSS feed. That path only exists on Netlify, where `_redirects` proxies it to `https://blog.kubeskills.com/rss.xml` (the feed sends no CORS headers, and Hashnode's GraphQL API has required a paid plan since May 2026). It fills the `data-blog-*` attribute hooks (`-loading`, `-date`, `-title`, `-excerpt`, `-cover`, `-link`). If the request fails, which it always does under `python3 -m http.server`, the card adds `.is-fallback`, hides the cover, date and post button, and links the blog root. Keep those `data-blog-*` attributes when editing the card markup.
 
 ## External integrations
 

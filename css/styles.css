@@ -651,6 +651,14 @@ img {
     flex: 1;
 }
 
+.latest-blog-card.is-fallback {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.latest-blog-card.is-fallback .latest-blog-cover {
+    display: none;
+}
+
 @media (max-width: 991.98px) {
     .latest-blog-card {
         grid-template-columns: 1fr;

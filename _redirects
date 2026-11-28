@@ -1,0 +1,5 @@
+# Netlify rewrites. A 200 status proxies the request instead of redirecting.
+
+# The homepage blog card reads the Hashnode RSS feed. The feed sends no CORS
+# headers, so js/script.js fetches it through this same-origin path.
+/blog-rss.xml  https://blog.kubeskills.com/rss.xml  200
