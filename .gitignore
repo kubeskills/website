@@ -11,5 +11,10 @@
 .claude/worktrees/
 CLAUDE.local.md
 
+# Source material kept beside the site for reference: never publish (the repo root is the web root)
+/ATP-Linux-Foundation-KubeSkills-Agreement.pdf
+/michael-testimonial.jpeg
+/rodrigo-testimonial.png
+
 # Hallmark design audit: local findings, screenshots and records
 .hallmark/

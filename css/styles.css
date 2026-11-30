@@ -21,7 +21,7 @@
     --color-rule: oklch(88% 0.008 85); --color-edge: oklch(60% 0.012 85);
     --color-accent: oklch(44% 0.17 262); --color-accent-hover: oklch(37% 0.16 262); --color-accent-ink: oklch(99% 0.004 85); --color-focus: oklch(48% 0.19 262);
     --color-band: oklch(21% 0.006 85); --color-band-ink: oklch(97% 0.005 85); --color-band-muted: oklch(78% 0.008 85); --color-band-rule: oklch(36% 0.008 85); --color-band-hover: oklch(28% 0.007 85);
-    --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+    --color-badge-plate: oklch(99.4% 0.003 85); --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
     --color-muted-context: var(--color-muted); --color-hover-context: var(--color-paper-2); --color-rule-context: var(--color-rule);
     --font-display: "Newsreader", "Iowan Old Style", Georgia, serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Geist Mono", ui-monospace, monospace;
     --radius-card: 12px; --radius-control: 8px; --radius-small: 4px;
@@ -205,8 +205,12 @@ button, input, select, textarea { font: inherit; }
 .video-card img { display: block; width: 100%; border-radius: 0 !important; }
 .play-btn-modern { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; width: var(--space-2xl); height: var(--space-2xl); border-radius: 50%; background: var(--color-band-ink); color: var(--color-band); font-size: var(--text-xl); text-decoration: none; transform: translate(-50%, -50%); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .play-btn-modern:hover { background: var(--color-accent); color: var(--color-accent-ink); }
-.community-checklist li { padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); }
+.community-checklist li, .course-list li { padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); }
+.course-list strong { display: inline-block; min-width: 5.5em; color: var(--color-ink); }
 .community-checklist li.mb-2 { margin-bottom: 0 !important; }
+.testimonial blockquote { margin: 0 0 var(--space-md); color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.4; }
+.testimonial figcaption { color: var(--color-muted); font-size: var(--text-sm); }
+.testimonial figcaption strong { color: var(--color-ink); }
 .latest-blog-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: center; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-3); color: var(--color-ink); }
 .latest-blog-cover { aspect-ratio: 40 / 21; overflow: hidden; border-radius: var(--radius-control); background: var(--color-paper-2); }
 .latest-blog-cover-img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
@@ -221,6 +225,11 @@ button, input, select, textarea { font: inherit; }
 @media (max-width: 991.98px) {
     .latest-blog-card { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); }
 }
+
+/* Training partner: the badge file is shown as supplied and only sized. Its artwork is dark on transparent, so it sits on a plate that stays light in dark mode */
+.atp-section { padding-block: var(--section-gap-s) !important; }
+.atp-badge-plate { display: inline-block; max-width: 100%; padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-badge-plate); }
+.atp-badge { display: block; width: var(--space-4xl); max-width: 100%; height: auto; }
 
 /* Footer */
 footer.bg-dark { padding-block: var(--space-xl) !important; border-top: 1px solid var(--color-rule); color: var(--color-muted) !important; font-size: var(--text-sm); text-align: left !important; }
