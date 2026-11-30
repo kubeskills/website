@@ -1,3 +1,5 @@
+[![Netlify Status](https://api.netlify.com/api/v1/badges/bb8fc772-9629-49e3-8b59-518d73ad803e/deploy-status)](https://app.netlify.com/projects/jolly-babbage-df8b7b/deploys)
+
 # KubeSkills Landing Page
 
 This repository now hosts the KubeSkills marketing site as a plain static webpage. The entire experience is rendered from a single `index.html` file with accompanying CSS, JavaScript, font, and image assets.
