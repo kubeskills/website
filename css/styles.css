@@ -152,10 +152,6 @@ button, input, select, textarea { font: inherit; }
 .social-pill:hover { border-color: var(--color-ink); color: var(--color-ink); }
 .social-pill img { width: 20px; height: 20px; }
 .hero-card { max-width: 27rem; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-3); color: var(--color-ink); box-shadow: var(--shadow-card); }
-.hero-card-footer { padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
-.avatar-stack { display: inline-flex; }
-.avatar-circle { width: 28px; height: 28px; border: 1px solid var(--color-edge); border-radius: 50%; background: var(--color-paper-2); }
-.avatar-circle + .avatar-circle { margin-left: calc(-1 * var(--space-xs)); }
 @media (min-width: 992px) {
     .hero-modern .row > .col-lg-6:first-child, .grow-hero .row > .col-lg-6:first-child { width: 58.333%; }
     .hero-modern .row > .col-lg-6:last-child, .grow-hero .row > .col-lg-6:last-child { width: 41.667%; }
