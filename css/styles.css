@@ -108,8 +108,7 @@ button, input, select, textarea { font: inherit; }
 .nav-container { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: var(--nav-height); }
 .nav-logo { display: inline-flex; flex: none; align-items: center; color: var(--color-ink); font: 600 var(--text-xl)/1 var(--font-display); letter-spacing: -0.01em; text-decoration: none; }
 .nav-logo:hover { color: var(--color-ink); }
-/* The logo file has white corners behind its rounded plate; the radius clips them so they do not show in dark mode */
-.nav-logo img { display: block; width: auto; height: var(--logo-height); border-radius: var(--radius-control); }
+.nav-logo img { display: block; width: auto; height: var(--logo-height); }
 .nav-links { display: flex; align-items: center; gap: var(--space-lg); }
 .nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--color-ink-2); font: 500 var(--text-sm)/1 var(--font-body); text-decoration: none; transition: color var(--dur-micro) var(--ease-out); }
 .nav-link:hover, .nav-link:focus { color: var(--color-ink); }
